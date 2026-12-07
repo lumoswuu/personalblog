@@ -1,0 +1,26 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.sqlite3
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+dist/
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store
+
+# 本地数据与密钥
+pgdata/
+media/
+certs/
+
+# 工具产生的临时目录
+.screenshots/

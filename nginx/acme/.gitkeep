@@ -1,0 +1,1 @@
+# acme.sh webroot 验证目录占位，保留本文件避免 Docker 挂载成空目录
