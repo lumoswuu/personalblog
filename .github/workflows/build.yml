@@ -30,6 +30,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # 打印实际使用的仓库地址与命名空间，用方括号包住便于发现多余空格
+      - name: Show target registry
+        run: |
+          echo "registry=[${{ env.REGISTRY }}]"
+          echo "namespace=[${{ env.NAMESPACE }}]"
+          echo "image=[${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ matrix.name }}:latest]"
+
       - name: Set up Buildx
         uses: docker/setup-buildx-action@v3
 

@@ -57,7 +57,7 @@ cat <<'EOF'
   1. git clone <仓库地址> /opt/lumosblog  (目录为空，可以直接 clone)
   2. cd /opt/lumosblog && cp .env.example .env，填写真实值
   3. 安全组放行 22 / 80 / 443
-  4. docker login --username=<阿里云账号> registry.cn-beijing.aliyuncs.com
+  4. docker login --username=<阿里云账号> <你的ACR实例域名>
   5. bash deploy/deploy.sh
   6. bash deploy/issue-cert.sh 签发证书
 

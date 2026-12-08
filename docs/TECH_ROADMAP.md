@@ -275,7 +275,21 @@ swapon --show          # 应看到 /swapfile 2G
 sysctl net.ipv4.tcp_congestion_control   # 应为 bbr
 ```
 
-### 步骤 3：配置环境变量
+### 步骤 3：创建 ACR 仓库
+
+阿里云控制台 → 容器镜像服务 ACR → 个人实例（免费）。
+
+1. 创建命名空间，例如 `lumoswuu`（全小写）。
+2. 创建镜像仓库是**两屏向导**：
+   - 第一屏：地域选 **华北2（北京）**（必须与 ECS 同地域）、命名空间、仓库名称 `blog-api`、类型 **私有**，点下一步。
+   - 第二屏 **「代码源配置」必须选「本地仓库」**，不要选 GitHub。选 GitHub 会启用 ACR 自身构建，与 GitHub Actions 重复。选完点「创建镜像仓库」。
+3. 同样方式创建 `blog-web`。
+4. 进仓库详情页复制 **公网地址**。注意个人版实例给的是**专属域名**，形如 `crpi-xxxxxxxx.cn-beijing.personal.cr.aliyuncs.com/lumoswuu/blog-api`；`registry.cn-beijing.aliyuncs.com` 是旧版公共域名，不要把两者混用。
+5. 左侧「访问凭证」设置**固定密码**，记下用户名（阿里云账号全名）与密码。
+
+> 若误绑了 GitHub：绑定只多一条自动构建规则，不影响 `docker push`，到仓库设置里停掉规则即可。
+
+### 步骤 4：配置环境变量
 
 ```bash
 cp .env.example .env
@@ -286,21 +300,13 @@ vim .env
 
 | 变量 | 取值 |
 |---|---|
-| `API_IMAGE` | `registry.cn-beijing.aliyuncs.com/<命名空间>/blog-api` |
-| `WEB_IMAGE` | `registry.cn-beijing.aliyuncs.com/<命名空间>/blog-web` |
+| `API_IMAGE` | 步骤 3 复制到的 `blog-api` 公网地址（不带 tag） |
+| `WEB_IMAGE` | 步骤 3 复制到的 `blog-web` 公网地址（不带 tag） |
 | `DB_PASSWORD` | 强密码，别用默认 |
 | `DJANGO_SECRET_KEY` | `openssl rand -base64 48` 的输出 |
 | `DJANGO_ALLOWED_HOSTS` | 保持默认（已含两个域名与内网地址） |
 
 其余保持默认即可。**`.env` 不要提交到 Git**，`.gitignore` 已忽略。
-
-### 步骤 4：创建 ACR 仓库
-
-阿里云控制台 → 容器镜像服务 ACR → 个人实例（免费）→ 命名空间：
-
-1. 创建命名空间，例如 `lumoswu`（全小写）。
-2. 创建两个镜像仓库：`blog-api`、`blog-web`，均选**私有**。
-3. 左侧「访问凭证」设置**固定密码**，记下用户名与密码。
 
 ### 步骤 5：配置 GitHub Secrets
 
@@ -308,8 +314,8 @@ vim .env
 
 | Secret | 值 |
 |---|---|
-| `ACR_REGISTRY` | `registry.cn-beijing.aliyuncs.com` |
-| `ACR_NAMESPACE` | `lumoswu` |
+| `ACR_REGISTRY` | 你的 ACR 实例专属域名，如 `crpi-clxp7a2242xidcoi.cn-beijing.personal.cr.aliyuncs.com`（不带 `https://`，不带结尾 `/`） |
+| `ACR_NAMESPACE` | `lumoswuu` |
 | `ACR_USERNAME` | ACR 访问凭证里的用户名 |
 | `ACR_PASSWORD` | ACR 访问凭证的固定密码 |
 
@@ -331,7 +337,7 @@ git push origin main
 ssh root@123.56.89.185
 cd /opt/lumosblog
 
-docker login --username=<阿里云账号全名> registry.cn-beijing.aliyuncs.com
+docker login --username=<阿里云账号全名> crpi-clxp7a2242xidcoi.cn-beijing.personal.cr.aliyuncs.com
 # 密码填步骤 4 的固定密码
 
 bash deploy/deploy.sh
