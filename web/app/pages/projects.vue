@@ -3,12 +3,13 @@ const { data: projectData } = await useApi<ApiPage<Project>>('/projects/', { pag
 
 const projects = computed(() => projectData.value?.results ?? [])
 
-useHead({ title: '项目 · Lumos' })
+useHead({ title: '项目 · 瞻星揽月' })
 </script>
 
 <template>
   <div class="container page">
-    <h1>项目</h1>
+    <p class="eyebrow">项目</p>
+    <h1>做过的东西</h1>
     <p class="lead">课程作业、竞赛作品与在研项目，按时间倒序。</p>
 
     <ul v-if="projects.length" class="grid">
@@ -33,12 +34,20 @@ useHead({ title: '项目 · Lumos' })
 
 <style scoped>
 .page {
-  padding: 48px 0 24px;
+  padding: 64px 0 24px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--brand-text);
+  letter-spacing: 0.16em;
 }
 
 h1 {
   margin: 0 0 8px;
-  font-size: 28px;
+  font-size: 32px;
+  letter-spacing: -0.02em;
 }
 
 .lead {
@@ -57,10 +66,16 @@ h1 {
 }
 
 .card {
-  padding: 20px;
+  padding: 22px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--surface-muted);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(46, 230, 168, 0.35);
+  transform: translateY(-2px);
 }
 
 .card-head {

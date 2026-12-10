@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'zh-CN' },
-      title: '吴彦祺 · Lumos',
+      title: '瞻星揽月',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -38,7 +38,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   appConfig: {
-    siteName: 'Lumos',
+    siteName: '瞻星揽月',
     siteDesc: '地理信息 × 软件开发',
   },
 })

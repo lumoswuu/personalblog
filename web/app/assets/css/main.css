@@ -1,23 +1,16 @@
 :root {
-  --surface: #f7f7f8;
-  --surface-muted: #efeff2;
-  --text: #171717;
-  --text-muted: #52525b;
-  --border: rgba(23, 23, 23, 0.12);
-  --brand: #0fdc78;
-  --brand-text: #004d26;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #171717;
-    --surface-muted: #262626;
-    --text: #e5e5e5;
-    --text-muted: #a1a1aa;
-    --border: rgba(229, 229, 229, 0.12);
-    --brand: #32f08c;
-    --brand-text: #e5fff2;
-  }
+  --bg: #07080b;
+  --surface: #0a0c11;
+  --surface-muted: #101319;
+  --surface-raised: #151922;
+  --text: #e9eef7;
+  --text-muted: #8a94a6;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --brand: #2ee6a8;
+  --brand-text: #7cf0c8;
+  --brand-dim: rgba(46, 230, 168, 0.14);
+  --glow: rgba(46, 230, 168, 0.35);
 }
 
 * {
@@ -26,15 +19,20 @@
 
 html {
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background: var(--surface);
+  background: var(--bg);
   color: var(--text);
   font-family: 'SF Pro Text', 'PingFang SC', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
+  background-image:
+    radial-gradient(900px 500px at 78% -10%, rgba(46, 230, 168, 0.10), transparent 60%),
+    radial-gradient(700px 420px at 12% 8%, rgba(56, 128, 255, 0.10), transparent 62%);
+  background-attachment: fixed;
 }
 
 a {
@@ -48,7 +46,7 @@ a:hover {
 
 .container {
   width: 100%;
-  max-width: 860px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -56,4 +54,33 @@ a:hover {
 code,
 pre {
   font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+::selection {
+  background: var(--brand-dim);
+  color: var(--brand-text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e2430;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2b3444;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 18px;
+  }
 }

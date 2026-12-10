@@ -9,7 +9,8 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "nuxt": "4.7.1"
+    "nuxt": "4.7.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",

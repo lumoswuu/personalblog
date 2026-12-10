@@ -13,7 +13,7 @@ if (!post.value) {
 }
 
 useHead({
-  title: () => (post.value ? `${post.value.title} · Lumos` : 'Lumos'),
+  title: () => (post.value ? `${post.value.title} · 瞻星揽月` : '瞻星揽月'),
   meta: [
     { name: 'description', content: () => post.value?.summary ?? '' },
   ],
